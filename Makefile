@@ -88,7 +88,7 @@ clean-all: docker
 
 ## clean-cache: Removes all Terraspace cache files
 clean-cache: docker
-	$(TERRASPACE) clean cache
+	$(TERRASPACE) clean cache --yes
 
 ## clean-logs: Removes all Terraspace log files
 clean-logs: docker

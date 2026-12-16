@@ -15,7 +15,7 @@
 #<% depends_on("rds-cluster") %>
 
 cmr_environment             = "UAT"
-orca_dlq_subscription_email = "csdap@uah.edu"
+# REMOVED: orca_dlq_subscription_email = ""
 
 system_bucket = "<%= bucket('internal') %>"
 
