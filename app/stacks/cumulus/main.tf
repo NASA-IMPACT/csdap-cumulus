@@ -892,3 +892,26 @@ module "cumulus" {
     }
   ]
 }
+
+# Imports section to handle redeployments where some resources still exist.
+# Determine the expected CloudWatch log group name.
+locals {
+  private_api_log_group_name = "/aws/lambda/${var.prefix}-PrivateApiLambda"
+}
+
+# Find any existing CloudWatch log groups matching the prefix.
+data "aws_cloudwatch_log_groups" "existing_private_api" {
+  log_group_name_prefix = local.private_api_log_group_name
+}
+
+# Import the log group if it already exists.
+# Otherwise, allow the Cumulus module to create it normally.
+import {
+  for_each = contains(
+    data.aws_cloudwatch_log_groups.existing_private_api.log_group_names,
+    local.private_api_log_group_name
+  ) ? toset([local.private_api_log_group_name]) : toset([])
+
+  to = module.cumulus.module.archive.aws_cloudwatch_log_group.private_api
+  id = each.value
+}
